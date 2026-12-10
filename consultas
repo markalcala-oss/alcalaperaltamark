@@ -1,14 +1,22 @@
-SELECT c.name AS customer,
-p.id_order,
-p.date_time,
-pr.name AS product,
-cat.name AS category,
-d.amount,
-pr.price * d.amount AS subtotal
+CREATE VIEW vw_pedidos_cliente AS
+SELECT 
+    c.name AS customer,
+    p.id_order,
+    p.date_time,
+    pr.name AS product,
+    cat.name AS category,
+    d.amount,
+    d.unit_price,
+    (d.unit_price * d.amount) AS subtotal
 FROM customer c
-INNER JOIN order p ON p.id_customer = c.id_customer
+INNER JOIN detail p ON p.id_customer = c.id_customer
 INNER JOIN order_detail d ON d.id_order = p.id_order
-INNER JOIN Product pr ON pr.id_product = d.id_product
-INNER JOIN Category cat ON cat.id_category = pr.id_category
-WHERE p.date_time >= '2026-01-01'
-ORDER BY p.date_time DESC;
+INNER JOIN product pr ON pr.id_product = d.id_product
+INNER JOIN category cat ON cat.id_category = pr.category_id_category;
+GO
+
+SELECT * FROM vw_pedidos_cliente
+WHERE date_time >= '2026-01-01'
+ORDER BY date_time DESC;
+GO
+
