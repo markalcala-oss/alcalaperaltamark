@@ -1,0 +1,14 @@
+SELECT c.name AS customer,
+p.id_order,
+p.date_time,
+pr.name AS product,
+cat.name AS category,
+d.amount,
+pr.price * d.amount AS subtotal
+FROM customer c
+INNER JOIN order p ON p.id_customer = c.id_customer
+INNER JOIN order_detail d ON d.id_order = p.id_order
+INNER JOIN Product pr ON pr.id_product = d.id_product
+INNER JOIN Category cat ON cat.id_category = pr.id_category
+WHERE p.date_time >= '2026-01-01'
+ORDER BY p.date_time DESC;
