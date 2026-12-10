@@ -1,0 +1,66 @@
+USE agro1;
+
+-- 1. Insertar Categorías (category)
+INSERT INTO category (id_category, name) VALUES
+(1, 'Frutas Frescas'),
+(2, 'Tubérculos y Raíces'),
+(3, 'Granos y Cereales'),
+(4, 'Hortalizas');
+
+-- 2. Insertar Proveedores (supplier)
+-- Nota: last_name está definido como INT en tu esquema, se colocan valores numéricos de prueba.
+INSERT INTO supplier (id_proveedor, name, last_name, ruc, phone) VALUES
+(1, 'Agroindustrias Valle Verde', 101, '20512345678', '987654321'),
+(2, 'Fundo Los Olivos SAC', 102, '20609876543', '912345678'),
+(3, 'Cooperativa Agraria Andina', 103, '20456789123', '998877665');
+
+-- 3. Insertar Fundos / Haciendas (estate)
+-- Nota: Se llenan tanto id_proveedor como proveedor_id_proveedor para cumplir con tu tabla.
+INSERT INTO estate (id_fundo, id_proveedor, nombre_fundo, region, direccion_fundo, proveedor_id_proveedor) VALUES
+(1, 1, 'Fundo Santa Rosa', 'Lima', 'Carretera Panamericana Sur Km 144, San Vicente de Cañete', 1),
+(2, 2, 'Hacienda El Sol', 'Ica', 'Valle de Villacurí Sector B, Salas', 2),
+(3, 3, 'Chacra Alto Perú', 'Junín', 'Km 12 Carretera Central, Concepción', 3);
+
+-- 4. Insertar Productos (product)
+-- Nota: Se llenan tanto id_category como category_id_category según tu estructura.
+INSERT INTO product (id_product, name, description, unit_of_measurement, id_category, category_id_category) VALUES
+(1, 'Palta Hass', 'Palta de exportación calibre 18', 'Kilogramo', 1, 1),
+(2, 'Mandarina W. Murcott', 'Mandarina dulce sin pepa', 'Kilogramo', 1, 1),
+(3, 'Papa Amarilla Tumbay', 'Papa seleccionada de altura', 'Saco 50kg', 2, 2),
+(4, 'Quinua Blanca', 'Grano lavado orgánico', 'Kilogramo', 3, 3),
+(5, 'Espárrago Verde', 'Atado fresco de primera', 'Kilogramo', 4, 4);
+
+-- 5. Insertar Relación Producto - Proveedor (product_supplier)
+INSERT INTO product_supplier (id_supplier, id_product, price) VALUES
+(1, 1, 6.50),   -- Valle Verde vende Palta Hass a S/ 6.50
+(1, 2, 3.20),   -- Valle Verde vende Mandarina a S/ 3.20
+(2, 1, 6.80),   -- Los Olivos vende Palta Hass a S/ 6.80
+(2, 5, 9.50),   -- Los Olivos vende Espárrago a S/ 9.50
+(3, 3, 85.00),  -- Coop. Andina vende Saco de Papa a S/ 85.00
+(3, 4, 11.00);  -- Coop. Andina vende Quinua a S/ 11.00
+
+-- 6. Insertar Clientes (customer)
+INSERT INTO customer (id_customer, name, last_name, document_type, document_number, mail, phone, password, id_address) VALUES
+(1, 'Carlos', 'Mendoza Ríos', 'DNI', '45678912', 'cmendoza@gmail.com', '955443322', 'hash_pass_123', 1),
+(2, 'Lucía', 'Fernández Quispe', 'DNI', '71234568', 'lfernandez@hotmail.com', '944332211', 'hash_pass_456', 2),
+(3, 'Mercado Central', 'Mayorista SAC', 'RUC', '20554433221', 'compras@mercadocentral.pe', '014567890', 'hash_pass_789', 3);
+
+-- 7. Insertar Direcciones (address)
+INSERT INTO address (id_address, id_customer, street, door_number, district, reference) VALUES
+(1, 1, 'Av. Benavides', '1450', 'Miraflores', 'Frente al parque Reducto'),
+(2, 2, 'Jr. Libertad', '320', 'San Vicente de Cañete', 'A dos cuadras de la Plaza de Armas'),
+(3, 3, 'Av. La Cultura', '890', 'Santa Anita', 'Pabellón B, Puesto 45');
+
+-- 8. Insertar Pedidos / Cabecera (detail)
+INSERT INTO detail (id_order, id_customer, date_time, id_address, state) VALUES
+(1, 1, '2026-12-08 09:30:00', 1, 'Entregado'),
+(2, 2, '2026-12-09 15:15:00', 2, 'En camino'),
+(3, 3, '2026-12-10 08:00:00', 3, 'Pendiente');
+
+-- 9. Insertar Detalle de Pedidos (order_detail)
+INSERT INTO order_detail (id_detail, id_order, id_product, id_supplier, amount, unit_price) VALUES
+(1, 1, 1, 1, 10.00, 6.50),  -- Pedido 1: 10 kg de Palta Hass de Valle Verde
+(2, 1, 2, 1, 15.00, 3.20),  -- Pedido 1: 15 kg de Mandarina de Valle Verde
+(3, 2, 4, 3, 5.00, 11.00),  -- Pedido 2: 5 kg de Quinua de Coop. Andina
+(4, 3, 3, 3, 20.00, 85.00), -- Pedido 3: 20 sacos de Papa de Coop. Andina
+(5, 3, 5, 2, 50.00, 9.50);  -- Pedido 3: 50 kg de Espárrago de Los Olivos
