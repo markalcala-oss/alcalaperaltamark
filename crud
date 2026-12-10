@@ -1,0 +1,14 @@
+--crud
+-- READ
+SELECT id_product, name, price, amount FROM product WHERE estate = 1;
+
+-- UPDATE
+UPDATE product SET price = 30.00 WHERE id_product = 1;
+UPDATE product SET estate = 'En camino' WHERE id_product = 1;
+
+-- DELETE LÓGICO
+UPDATE product SET estate = 0 WHERE id_product = 2;
+
+-- RESTAURACIÓN LÓGICA
+UPDATE product SET estate = 1 WHERE id_product = 2;
+GO
