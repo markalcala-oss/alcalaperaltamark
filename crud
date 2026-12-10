@@ -1,14 +1,28 @@
---crud
--- READ
-SELECT id_product, name, price, amount FROM product WHERE estate = 1;
-
--- UPDATE
-UPDATE product SET price = 30.00 WHERE id_product = 1;
-UPDATE product SET estate = 'En camino' WHERE id_product = 1;
-
--- DELETE LÓGICO
-UPDATE product SET estate = 0 WHERE id_product = 2;
-
--- RESTAURACIÓN LÓGICA
-UPDATE product SET estate = 1 WHERE id_product = 2;
+ALTER TABLE product ADD state BIT NOT NULL DEFAULT 1;
 GO
+
+INSERT INTO category (id_category, name) VALUES (1, 'Tubérculos'), (2, 'Frutas');
+
+INSERT INTO product (id_product, name, description, unit_of_measurement, id_category, category_id_category, state) VALUES
+(1, 'Papa Amarilla', 'Papa seleccionada', 'kg', 1, 1, 1),
+(2, 'Palta Hass', 'Palta de exportación', 'kg', 2, 2, 1);
+
+INSERT INTO customer (id_customer, name, last_name, document_type, document_number, mail, phone, password, id_address) VALUES
+(1, 'Juan', 'Pérez', 'DNI', '72345678', 'juan@mail.com', '987654321', '123456', 1);
+
+INSERT INTO detail (id_order, id_customer, date_time, id_address, state) VALUES
+(1, 1, GETDATE(), 1, 'Pendiente');
+GO
+
+SELECT id_product, name, unit_of_measurement, state
+FROM product
+WHERE state = 1;
+
+UPDATE product SET name = 'Papa Amarilla Premium' WHERE id_product = 1;
+UPDATE detail SET state = 'En camino' WHERE id_order = 1;
+
+UPDATE product SET state = 0 WHERE id_product = 2;
+
+UPDATE product SET state = 1 WHERE id_product = 2;
+GO
+
